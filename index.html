@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Tic Tac Toe</h1>
+    <div class="scoreboard">
+      <div id="turn">Spieler: X</div>
+      <div id="scores">X: <span id="scoreX">0</span> — O: <span id="scoreO">0</span></div>
+    </div>
+
+    <div id="board" class="board" role="grid" aria-label="3D Tic Tac Toe">
+      <!-- 4x4x4 board: 4 layers, each 4x4 grid -->
+      <div class="layers">
+        <!-- JS will render 4 layers of 16 cells each -->
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="control-inline"><input type="checkbox" id="vsComputer"> Gegen Computer spielen</label>
+      <label class="control-inline">Schwierigkeit:
+        <select id="difficulty">
+          <option value="easy">Einfach</option>
+          <option value="medium">Mittel</option>
+          <option value="hard">Unschlagbar</option>
+        </select>
+      </label>
+        <label class="control-inline">Startspieler:
+          <button id="startChooser" type="button" data-value="X">X</button>
+        </label>
+      <button id="restart">Neustart</button>
+      <button id="resetScores">Punkte zurücksetzen</button>
+      <div class="three-toggles">
+        <label class="control-inline"><input type="checkbox" id="toggleGrid" checked> Gitter anzeigen</label>
+        <label class="control-inline"><input type="checkbox" id="toggleAxes" checked> Achsen anzeigen</label>
+        <label class="control-inline"><input type="checkbox" id="toggleEdges" checked> Kanten anzeigen</label>
+      </div>
+    </div>
+
+    <div id="message" class="message" aria-live="polite"></div>
+  </div>
+  
+  <div id="threeDView" class="three-d-view">
+    <div class="controls-hint">Klicken und ziehen zum Drehen • Scrollen zum Zoomen</div>
+  </div>
+
+  <!-- Load Three.js and OrbitControls -->
+  <script src="lib/three.min.js"></script>
+  <script src="lib/OrbitControls.js"></script>
+  <script src="script_new.js"></script>
+</body>
+</html>
